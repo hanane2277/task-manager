@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📝 Task Manager</h1>
+    <p class="subtitle">Powered by <strong>Express.js</strong> + RESTful API</p>
+  </header>
+
+  <!-- ── Add Task Form ── -->
+  <section class="card" id="add-section">
+    <h2>Add New Task</h2>
+    <form id="task-form">
+      <input type="text" id="title" placeholder="Task title *" required />
+      <input type="text" id="description" placeholder="Description (optional)" />
+      <button type="submit" class="btn btn-primary">➕ Add Task</button>
+    </form>
+    <div id="form-msg" class="msg"></div>
+  </section>
+
+  <!-- ── Filter Bar ── -->
+  <section class="filter-bar">
+    <span>Filter:</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="pending">Pending</button>
+    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+    <button class="filter-btn" data-filter="completed">Completed</button>
+  </section>
+
+  <!-- ── Task List ── -->
+  <section id="task-list"></section>
+</div>
+
+<!-- ── Edit Modal ── -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h2>Edit Task</h2>
+    <input type="hidden" id="edit-id" />
+    <input type="text" id="edit-title" placeholder="Title *" />
+    <input type="text" id="edit-desc"  placeholder="Description" />
+    <select id="edit-status">
+      <option value="pending">Pending</option>
+      <option value="in-progress">In Progress</option>
+      <option value="completed">Completed</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveEdit()">💾 Save</button>
+      <button class="btn btn-cancel"  onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
