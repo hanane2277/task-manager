@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Bella — Restaurant Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🍽️</span>
+      <div>
+        <div class="logo-name">La Bella</div>
+        <div class="logo-sub">Restaurant System</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="showPage('menu')">
+        <span>📋</span> Menu
+      </button>
+      <button class="nav-btn" onclick="showPage('order')">
+        <span>🛒</span> New Order
+      </button>
+      <button class="nav-btn" onclick="showPage('orders')">
+        <span>📦</span> All Orders
+        <span class="badge" id="order-count">0</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('kitchen')">
+        <span>👨‍🍳</span> Kitchen View
+      </button>
+      <button class="nav-btn" onclick="showPage('api')">
+        <span>🔌</span> REST API
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>Server Online</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- PAGE: Menu -->
+    <div id="page-menu" class="page active">
+      <div class="page-header">
+        <div>
+          <h1>Our Menu</h1>
+          <p>Browse all dishes by category</p>
+        </div>
+      </div>
+      <div class="category-tabs" id="category-tabs"></div>
+      <div class="grid" id="menu-grid"></div>
+    </div>
+
+    <!-- PAGE: New Order -->
+    <div id="page-order" class="page">
+      <div class="page-header">
+        <div>
+          <h1>New Order</h1>
+          <p>Select items and assign to a table</p>
+        </div>
+      </div>
+      <div class="order-layout">
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:16px;">Table Number</h3>
+            <div class="table-picker" id="table-picker"></div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-bottom:16px;">Select Items</h3>
+            <div id="order-menu-list"></div>
+          </div>
+        </div>
+        <div class="card order-summary">
+          <h3>Order Summary</h3>
+          <div id="cart-items">
+            <p class="empty-msg">No items selected yet</p>
+          </div>
+          <div class="divider"></div>
+          <div class="total-row">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="submitOrder()" id="submit-btn" disabled>
+            Place Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: All Orders -->
+    <div id="page-orders" class="page">
+      <div class="page-header">
+        <div>
+          <h1>All Orders</h1>
+          <p>Manage and track every order</p>
+        </div>
+        <button class="btn btn-outline" onclick="loadOrders()">↻ Refresh</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterOrders('all', this)">All</button>
+        <button class="filter-btn" onclick="filterOrders('pending', this)">Pending</button>
+        <button class="filter-btn" onclick="filterOrders('preparing', this)">Preparing</button>
+        <button class="filter-btn" onclick="filterOrders('ready', this)">Ready</button>
+        <button class="filter-btn" onclick="filterOrders('delivered', this)">Delivered</button>
+      </div>
+      <div id="orders-list"></div>
+    </div>
+
+    <!-- PAGE: Kitchen -->
+    <div id="page-kitchen" class="page">
+      <div class="page-header">
+        <div>
+          <h1>Kitchen View</h1>
+          <p>Active orders for the kitchen team</p>
+        </div>
+        <button class="btn btn-outline" onclick="loadKitchen()">↻ Refresh</button>
+      </div>
+      <div class="kitchen-grid" id="kitchen-grid"></div>
+    </div>
+
+    <!-- PAGE: REST API -->
+    <div id="page-api" class="page">
+      <div class="page-header">
+        <div>
+          <h1>REST API</h1>
+          <p>Live RESTful web service endpoints</p>
+        </div>
+      </div>
+      <div class="api-card">
+        <div class="api-badge get">GET</div>
+        <div class="api-info">
+          <div class="api-path">/api/orders</div>
+          <div class="api-desc">RESTful Service #1 — Returns all orders in JSON format</div>
+        </div>
+        <button class="btn btn-outline" onclick="testApi('GET','/api/orders')">Test</button>
+      </div>
+      <div class="api-card">
+        <div class="api-badge post">POST</div>
+        <div class="api-info">
+          <div class="api-path">/api/orders</div>
+          <div class="api-desc">RESTful Service #2 — Creates a new order (JSON body)</div>
+        </div>
+        <button class="btn btn-outline" onclick="testPostApi()">Test</button>
+      </div>
+      <div class="api-card">
+        <div class="api-badge get">GET</div>
+        <div class="api-info">
+          <div class="api-path">/api/menu</div>
+          <div class="api-desc">Returns all menu items</div>
+        </div>
+        <button class="btn btn-outline" onclick="testApi('GET','/api/menu')">Test</button>
+      </div>
+      <div class="api-card">
+        <div class="api-badge put">PUT</div>
+        <div class="api-info">
+          <div class="api-path">/api/orders/:id/status</div>
+          <div class="api-desc">Updates order status</div>
+        </div>
+      </div>
+      <div class="api-card">
+        <div class="api-badge delete">DELETE</div>
+        <div class="api-info">
+          <div class="api-path">/api/orders/:id</div>
+          <div class="api-desc">Cancels an order</div>
+        </div>
+      </div>
+      <div class="api-response" id="api-response" style="display:none;">
+        <div class="api-response-header">
+          <span id="api-response-label">Response</span>
+          <button class="btn-close" onclick="document.getElementById('api-response').style.display='none'">✕</button>
+        </div>
+        <pre id="api-response-body"></pre>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
